@@ -1,0 +1,8 @@
+script,physics,mesh_workflow,quadrilateral_cells,nodes,min_temperature,max_temperature,min_displacement_m,max_displacement_m,min_vertical_displacement_m
+heat_coordinate_mapping.py,heat,Coordinate mapping,16,25,-2.2707,0.0000,,,
+heat_gmsh.py,heat,Direct Gmsh import,16,25,-2.2707,0.0000,,,
+heat_gmsh_meshio.py,heat,Gmsh + Meshio / XDMF,16,25,-2.2707,0.0000,,,
+elasticity_coordinate_mapping.py,elasticity,Coordinate mapping,16,25,,,0,2.594036e-05,-2.503355e-05
+elasticity_gmsh.py,elasticity,Direct Gmsh import,16,25,,,0,2.594036e-05,-2.503355e-05
+elasticity_gmsh_meshio.py,elasticity,Gmsh + Meshio / XDMF,16,25,,,0,2.594036e-05,-2.503355e-05
+elasticity_alternative_mapping.py,elasticity,Alternative coordinate mapping,16,25,,,0,2.594036e-05,-2.503355e-05
