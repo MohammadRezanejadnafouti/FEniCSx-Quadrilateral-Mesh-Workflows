@@ -20,6 +20,8 @@ The alternative elasticity mapping starts from a square, scales its height, and 
 
 ## Geometry and discretization
 
+**Notation:** Vectors and tensors of every order (including matrices) are denoted by bold symbols. Scalars and individual scalar components are not bold.
+
 The trapezoid has vertices `(0, 0)`, `(2, 0.5)`, `(2, 1)` and `(0, 1)` in meters. The original rectangle is 2 m wide and 1 m high. The simple mapping is
 
 $$
@@ -33,13 +35,13 @@ where the numerical coordinates correspond to the stated geometry in meters. All
 The scalar temperature field satisfies
 
 $$
--\nabla\cdot(k\nabla T)=s.
+-\boldsymbol{\nabla}\cdot(k\boldsymbol{\nabla} T)=s.
 $$
 
 The weak form implemented in the scripts is
 
 $$
-\int_\Omega k\nabla T\cdot\nabla v\,d\Omega
+\int_\Omega k\boldsymbol{\nabla} T\cdot\boldsymbol{\nabla} v\,d\Omega
 =\int_\Omega sv\,d\Omega+\int_{\Gamma_{\mathrm{top}}}qv\,d\Gamma.
 $$
 
@@ -72,14 +74,14 @@ The temperature figures use PyVista; visible diagonal rendering lines are not ev
 The displacement field satisfies small-strain mechanical equilibrium:
 
 $$
-\nabla\cdot\boldsymbol{\sigma}+\mathbf b=0,\qquad
-\boldsymbol{\varepsilon}(\mathbf u)=\tfrac12(\nabla\mathbf u+\nabla\mathbf u^T).
+\boldsymbol{\nabla}\cdot\boldsymbol{\sigma}+\mathbf{b}=\mathbf{0},\qquad
+\boldsymbol{\varepsilon}(\mathbf{u})=\frac12\left(\boldsymbol{\nabla}\mathbf{u}+(\boldsymbol{\nabla}\mathbf{u})^T\right).
 $$
 
 The scripts use the isotropic plane-stress constitutive law
 
 $$
-\boldsymbol{\sigma}=2\mu\boldsymbol{\varepsilon}+\lambda_{\mathrm{ps}}\operatorname{tr}(\boldsymbol{\varepsilon})\mathbf I,
+\boldsymbol{\sigma}=2\mu\boldsymbol{\varepsilon}+\lambda_{\mathrm{ps}}\mathrm{tr}(\boldsymbol{\varepsilon})\mathbf{I},
 \qquad \lambda_{\mathrm{ps}}=\frac{E\nu}{1-\nu^2}.
 $$
 
@@ -87,9 +89,9 @@ $$
 |---|---:|
 | Young's modulus | 30 MPa |
 | Poisson's ratio | 0.30 |
-| Body force | (0, 0) |
-| Top traction | (0, −20) Pa |
-| Left boundary | Both displacement components fixed |
+| Body force $\mathbf{b}$ | $\mathbf{b}=\mathbf{0}$ |
+| Top traction $\mathbf{t}$ | $\mathbf{t}=(0,-20)^T$ Pa |
+| Left boundary | $\mathbf{u}=\mathbf{0}$ (both components fixed) |
 | Bottom and right boundaries | Traction-free |
 
 | Workflow | Script | Maximum displacement magnitude (m) |
